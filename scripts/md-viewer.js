@@ -9,6 +9,17 @@ markdownitMathjax({
 })(md);
 $("#preview").html(DOMPurify.sanitize(md.render($("#text-input").val())));
 
+const preview = document.getElementById("preview");
+const segmenter = new Intl.Segmenter(undefined, { granularity: "word" });
+let wordCount = 0;
+for (const segment of segmenter.segment(preview.innerText)) {
+    if (segment.isWordLike) wordCount++;
+}
+const paragraphCount = preview.querySelectorAll("p").length;
+document.getElementById("document-counts").textContent =
+    wordCount + (wordCount === 1 ? " word" : " words") + " · " +
+    paragraphCount + (paragraphCount === 1 ? " paragraph" : " paragraphs");
+
 /* codes below are adopted from https://codepen.io/jtojnar/full/Juiop */
 String.prototype.repeat = function(num) {
     return new Array(num + 1).join(this);
